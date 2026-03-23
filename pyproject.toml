@@ -1,0 +1,16 @@
+[project]
+name = "featurestore-reporting"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "google-cloud-aiplatform>=1.142.0",
+    "google-cloud-bigquery>=3.40.1",
+    "google-cloud-monitoring>=2.29.1",
+    "pyopenssl>=26.0.0",
+]
+
+[[tool.uv.index]]
+url = "https://pypi.org/simple"
+default = true
