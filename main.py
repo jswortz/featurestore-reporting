@@ -149,14 +149,29 @@ def get_metrics():
     )
 
     try:
-        results = client.list_time_series(request)
-        print("Metrics retrieval results for sync_rows_count:")
-        for result in results:
-            print(f"Resource: {result.resource.type}")
-            for label, value in result.metric.labels.items():
-                print(f"  {label}: {value}")
-            for point in result.points:
-                print(f"  Value: {point.value.int64_value}")
+        while True:
+            try:
+                results = client.list_time_series(request)
+                results_list = list(results)
+                if not results_list:
+                    print("No metrics found yet, waiting 30s...")
+                    time.sleep(30)
+                    continue
+                
+                print("Metrics retrieval results for sync_rows_count:")
+                for result in results_list:
+                    print(f"Resource: {result.resource.type}")
+                    for label, value in result.metric.labels.items():
+                        print(f"  {label}: {value}")
+                    for point in result.points:
+                        print(f"  Value: {point.value.int64_value}")
+                break # Success!
+            except Exception as e:
+                if "404" in str(e) or "Cannot find metric(s)" in str(e):
+                    print("Metrics not yet available (404), waiting 30s...")
+                    time.sleep(30)
+                else:
+                    raise e
     except Exception as e:
         print(f"Error retrieving metrics: {e}")
 
